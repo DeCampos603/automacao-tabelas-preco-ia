@@ -1,0 +1,123 @@
+1
+00:00:00,350 --> 00:00:03,832
+Todo mês chegam dezenas de tabelas de preço em PDF.
+
+2
+00:00:03,832 --> 00:00:05,539
+Cada fábrica num formato.
+
+3
+00:00:05,539 --> 00:00:07,656
+Hoje alguém digita tudo na mão.
+
+4
+00:00:07,656 --> 00:00:14,006
+E o custo não é só tempo perdido: basta um único dígito trocado para uma venda sair no prejuízo.
+
+5
+00:00:14,617 --> 00:00:21,383
+Antes de automatizar, ouvimos cinco áreas: operação, compras, vendas, sistema interno e financeiro.
+
+6
+00:00:21,383 --> 00:00:26,372
+Medimos tempo por tabela, atraso na publicação, erros, autonomia e custo.
+
+7
+00:00:26,372 --> 00:00:32,113
+Começando pelos vinte por cento de fornecedores que geram oitenta por cento do volume.
+
+8
+00:00:32,717 --> 00:00:35,709
+Veja o que achamos na Tabela número vinte e sete.
+
+9
+00:00:35,709 --> 00:00:40,901
+Na página dois, o Sofá Jatobá veio digitado por mil trezentos e oitenta e nove reais.
+
+10
+00:00:40,901 --> 00:00:46,581
+Quase noventa por cento abaixo do normal, um prejuízo evitado de doze mil e quinhentos reais.
+
+11
+00:00:46,581 --> 00:00:57,941
+Pegamos também a errata da Poltrona Cambará, a promoção riscada que vence em janeiro, a mesa saindo de linha em março e a página cinco escaneada, onde leitores comuns perdem os lançamentos.
+
+12
+00:00:58,617 --> 00:01:03,326
+Nenhum preço vai direto da inteligência artificial para o seu sistema.
+
+13
+00:01:03,326 --> 00:01:08,910
+Primeiro, a IA lê qualquer formato, inclusive páginas escaneadas e preços riscados.
+
+14
+00:01:08,910 --> 00:01:15,369
+Depois, travas automáticas conferem cada número no texto original e calculam impostos sem chute.
+
+15
+00:01:15,369 --> 00:01:23,241
+Por fim, sua equipe decide num semáforo simples: verde entra direto, amarelo pede olhar rápido e vermelho trava o risco.
+
+16
+00:01:23,850 --> 00:01:29,265
+No teste ao vivo, das cento e quatro células do catálogo, cem por cento foram lidas.
+
+17
+00:01:29,265 --> 00:01:30,168
+Noventa itens.
+
+18
+00:01:30,168 --> 00:01:31,779
+Oitenta e oito por cento.
+
+19
+00:01:31,779 --> 00:01:34,036
+Passaram liberados automaticamente.
+
+20
+00:01:34,036 --> 00:01:43,770
+Em vez de digitar tudo, a equipe revisa apenas onze alertas amarelos e o único bloqueio vermelho, já entregue numa planilha em quatro abas pronta para uso.
+
+21
+00:01:44,383 --> 00:01:46,104
+E pensamos além do piloto.
+
+22
+00:01:46,104 --> 00:01:49,678
+Nos primeiros dias, travas bloqueiam erros de leitura.
+
+23
+00:01:49,678 --> 00:01:55,767
+No primeiro mês, com dezenas de fábricas, um vínculo fixo de códigos evita chuva de alertas.
+
+24
+00:01:55,767 --> 00:02:05,695
+E ao longo de um ano, o sistema guarda o histórico de cada tabela, avisa quando promoções vencem e roda testes automáticos antes de qualquer atualização.
+
+25
+00:02:06,317 --> 00:02:17,206
+O resultado aparece no caixa: leitura completa em quarenta e três segundos, custo de cinco centavos por tabela e mais de setenta e cinco por cento menos esforço manual.
+
+26
+00:02:17,206 --> 00:02:19,020
+Implantação em noventa dias.
+
+27
+00:02:19,020 --> 00:02:21,937
+Do piloto à integração com o sistema da loja.
+
+28
+00:02:21,937 --> 00:02:27,317
+Construído em Python, PyMuPDF, Google Gemini multimodal, Excel e testes automatizados.
+
+29
+00:02:27,950 --> 00:02:33,089
+Automação de verdade tira o trabalho braçal e protege a sua margem.
+
+30
+00:02:33,089 --> 00:02:37,997
+Menos digitação, zero surpresa na venda e controle humano total.
+
+31
+00:02:37,997 --> 00:02:38,534
+Obrigado!

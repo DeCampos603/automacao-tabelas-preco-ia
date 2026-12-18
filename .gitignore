@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+outputs/cache/
+apresentacao/_video_build/
+apresentacao/build_video.py
+apresentacao/Apresentacao_Video_Novo_Ambiente.mp4
+video-remotion/node_modules/
+video-remotion/public/audio/bg_pad.wav
+.DS_Store
+Thumbs.db

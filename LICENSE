@@ -1,0 +1,34 @@
+PROPRIETARY EVALUATION LICENSE — ALL RIGHTS RESERVED
+
+Copyright (c) 2026 Alexandre de Campos (Alexandrecbjunior@gmail.com)
+All rights reserved.
+
+1. PROPRIEDADE INTELECTUAL (DIREITO AUTORAL)
+Este repositório — incluindo código-fonte Python/TypeScript, arquitetura de pipeline,
+regras determinísticas de auditoria, banco de dados relacional, interface web de revisão
+humana, testes automatizados, projeto de vídeo Remotion, roteiros e materiais de
+apresentação — constitui obra intelectual protegida pela Lei nº 9.610/1998 (Lei de
+Direitos Autorais) e Lei nº 9.609/1998 (Lei de Software), de titularidade exclusiva de
+Alexandre de Campos.
+
+2. ESCOPO DA LICENÇA DE AVALIAÇÃO
+É concedida permissão limitada, não exclusiva, intransferível e revogável para visualização,
+execução local e inspeção técnica deste material EXCLUSIVAMENTE para fins de avaliação
+profissional em processo seletivo.
+
+3. RESTRIÇÕES
+Sem autorização prévia, expressa e por escrito do titular dos direitos autorais, é
+estritamente vedado:
+  (a) copiar, redistribuir, sublicenciar, vender ou publicar total ou parcialmente o código
+      ou seus ativos em outros repositórios, sistemas ou ambientes produtivos;
+  (b) utilizar o código, prompts, regras de auditoria ou templates em produção comercial ou
+      interna de qualquer organização;
+  (c) criar obras derivadas ou remover/alterar avisos de copyright e autoria.
+
+4. DADOS FICTÍCIOS DE EXEMPLO
+O arquivo PDF de exemplo (`data/Case_IA_Tabela_de_Precos_Exemplo.pdf`) contém dados
+fictícios fornecidos exclusivamente para fins de demonstração prática do case.
+
+5. CONTATO PARA LICENCIAMENTO OU CONTRATAÇÃO
+Alexandre de Campos — Alexandrecbjunior@gmail.com
+GitHub: https://github.com/DeCampos603

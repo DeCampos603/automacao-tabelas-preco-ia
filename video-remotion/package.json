@@ -1,0 +1,21 @@
+{
+  "name": "novo-ambiente-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vídeo animado em Motion Graphics (Remotion + React + TypeScript) para o case prático da Novo Ambiente.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts NovoAmbientePitch ../apresentacao/Apresentacao_Video_Novo_Ambiente.mp4 --codec=h264 --pixel-format=yuv420p --crf=18"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "@remotion/transitions": "^4.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.7.0"
+  }
+}

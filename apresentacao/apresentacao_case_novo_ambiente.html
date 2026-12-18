@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Prático — Automação de Tabelas de Preço com IA e Auditoria Determinística</title>
+  <style>
+    :root {
+      --bg: #F6F5F1;
+      --paper: #FFFFFF;
+      --ink: #1C2420;
+      --muted: #526059;
+      --brand: #1E4D3B;
+      --brand-light: #E8F1ED;
+      --brand-mid: #2F6B54;
+      --border: #DCE2DE;
+      --ok-bg: #DCFCE7;
+      --ok-fg: #166534;
+      --warn-bg: #FEF3C7;
+      --warn-fg: #92400E;
+      --err-bg: #FEE2E2;
+      --err-fg: #991B1B;
+      --shadow: 0 12px 32px rgba(28, 36, 32, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: #E5E7E4;
+      color: var(--ink);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 52px;
+      background: var(--ink);
+      color: #F8FAF9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 100;
+      font-size: 13px;
+    }
+
+    .toolbar .brand-tag {
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toolbar .dot {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: #4ADE80;
+      display: inline-block;
+    }
+
+    .toolbar .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toolbar button {
+      background: #2D3833;
+      color: #FFFFFF;
+      border: 1px solid #44534C;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .toolbar button:hover { background: var(--brand); border-color: var(--brand-mid); }
+    .toolbar button.primary { background: var(--brand); border-color: var(--brand-mid); }
+    .toolbar .counter { color: #B8C4BE; font-variant-numeric: tabular-nums; margin: 0 6px; }
+
+    .deck {
+      padding: 76px 24px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .slide {
+      width: 1120px;
+      min-height: 630px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      padding: 40px 48px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: var(--brand);
+    }
+
+    .slide.cover {
+      background: linear-gradient(135deg, #173B2D 0%, #1E4D3B 62%, #295F4A 100%);
+      color: #FFFFFF;
+      border: none;
+    }
+    .slide.cover::before { display: none; }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--brand-mid);
+      margin-bottom: 6px;
+    }
+    .slide.cover .eyebrow { color: #A7D7C5; }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 40px;
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .slide.cover .subtitle { color: #D7EAE2; font-size: 17px; max-width: 780px; margin-top: 14px; }
+
+    .slide-body { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .slide.cover .slide-footer { border-top-color: rgba(255,255,255,0.2); color: #C2DDD2; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 15px 16px;
+    }
+    .card.white { background: #FFFFFF; }
+    .card.accent { border-left: 4px solid var(--brand); }
+    .card.warn { border-left: 4px solid var(--warn-fg); background: #FFFDF7; }
+    .card.err { border-left: 4px solid var(--err-fg); background: #FFF9F9; }
+
+    .card h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .card p, .card li { font-size: 12.5px; color: var(--muted); }
+    .card ul { padding-left: 16px; margin-top: 4px; }
+    .card li { margin-bottom: 4px; }
+
+    .kpi-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      text-align: left;
+    }
+    .kpi-card .num {
+      font-family: Georgia, serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--brand);
+      line-height: 1.1;
+    }
+    .kpi-card.err .num { color: var(--err-fg); }
+    .kpi-card.warn .num { color: var(--warn-fg); }
+    .kpi-card .label { font-size: 11.5px; font-weight: 700; color: var(--ink); margin-top: 4px; }
+    .kpi-card .desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      background: #FFFFFF;
+    }
+    th {
+      background: var(--brand);
+      color: #FFFFFF;
+      text-align: left;
+      padding: 8px 10px;
+      font-weight: 600;
+      font-size: 11.5px;
+    }
+    td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--ink);
+    }
+    tr:nth-child(even) td { background: #FAFBF9; }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .pill.ok { background: var(--ok-bg); color: var(--ok-fg); }
+    .pill.warn { background: var(--warn-bg); color: var(--warn-fg); }
+    .pill.err { background: var(--err-bg); color: var(--err-fg); }
+    .pill.brand { background: var(--brand-light); color: var(--brand); }
+
+    /* Fluxo Arquitetural */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin: 10px 0 16px;
+    }
+    .step-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--brand);
+      border-radius: 8px;
+      padding: 12px 10px;
+      position: relative;
+    }
+    .step-box.ia { border-top-color: #2563EB; background: #F4F8FF; }
+    .step-box.det { border-top-color: var(--brand); background: #F3F8F5; }
+    .step-box.hitl { border-top-color: var(--warn-fg); background: #FFFBF2; }
+    .step-num {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .step-box h4 { font-size: 12.5px; margin-bottom: 5px; color: var(--ink); }
+    .step-box p { font-size: 11px; color: var(--muted); line-height: 1.35; }
+
+    .callout {
+      background: var(--brand-light);
+      border-left: 4px solid var(--brand);
+      padding: 10px 14px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12px;
+      color: var(--ink);
+      margin-top: 12px;
+    }
+
+    .cover-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 36px;
+    }
+    .cover-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .cover-box .k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #A7D7C5; }
+    .cover-box .v { font-size: 14px; font-weight: 600; color: #FFFFFF; margin-top: 4px; }
+
+    @media print {
+      @page { size: landscape; margin: 0; }
+      body { background: #FFFFFF; }
+      .toolbar { display: none !important; }
+      .deck { padding: 0; gap: 0; }
+      .slide {
+        width: 100vw;
+        height: 100vh;
+        min-height: 100vh;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+        padding: 28px 38px 24px;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="brand-tag">
+      <span class="dot"></span>
+      <span>Case Prático · Automação de Tabelas de Preço (Novo Ambiente)</span>
+    </div>
+    <div class="controls">
+      <button onclick="goDelta(-1)">← Anterior</button>
+      <span class="counter" id="slideCounter">Slide 1 / 10</span>
+      <button onclick="goDelta(1)">Próximo →</button>
+      <button class="primary" onclick="window.print()">Exportar PDF (Ctrl+P)</button>
+    </div>
+  </div>
+
+  <main class="deck">
+    <!-- SLIDE 1: CAPA -->
+    <section class="slide cover" id="slide-1">
+      <div class="slide-body" style="justify-content: center;">
+        <div class="eyebrow">Case Prático · Analista de IA e Automação de Processos</div>
+        <h1>Ingestão Inteligente e Auditável de Tabelas de Preço de Fornecedores</h1>
+        <p class="subtitle">
+          Como sair da conferência e digitação manual de PDFs heterogêneos para um pipeline híbrido —
+          <strong>IA Multimodal para leitura</strong>, <strong>código determinístico para validação financeira</strong>
+          e <strong>revisão humana focada apenas em exceções</strong>.
+        </p>
+        <div class="cover-meta">
+          <div class="cover-box">
+            <div class="k">Escopo do Case</div>
+            <div class="v">Discovery + Arquitetura IA/Humano + Protótipo Funcional</div>
+          </div>
+          <div class="cover-box">
+            <div class="k">Documento Auditado</div>
+            <div class="v">Oficina Modelo Móveis · Tabela nº 27 (5 págs / 104 células)</div>
+          </div>
+          <div class="cover-box">
+            <div class="k">Princípio Central</div>
+            <div class="v">IA lê o não-estruturado · Código valida dinheiro · Humano aprova risco</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Apresentação Executiva &amp; Técnica</span>
+        <span>Slide 1 de 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: DISCOVERY - QUEM ENTREVISTAR -->
+    <section class="slide" id="slide-2">
+      <div>
+        <div class="eyebrow">01 · Discovery do Processo</div>
+        <h2>Quem entrevistar antes de escrever uma linha de código</h2>
+        <p class="subtitle">Ouvir apenas quem digita resolve só o sintoma. O preço atravessa cinco áreas — e o erro mais caro nasce nas fronteiras entre elas.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-5">
+          <div class="card accent">
+            <h3>1. Operador(a) de Cadastro</h3>
+            <p><strong>Foco:</strong> Atrito operacional e usabilidade real.</p>
+            <ul>
+              <li>Acompanhar 2 atualizações ao vivo (<em>shadowing</em>).</li>
+              <li>Quais fornecedores dão mais trabalho e por quê?</li>
+              <li>Como encontra erratas e preços riscados hoje?</li>
+              <li>Nível de conforto com Excel/ERP.</li>
+            </ul>
+          </div>
+          <div class="card accent">
+            <h3>2. Compras / Comercial</h3>
+            <p><strong>Foco:</strong> Entrada dos PDFs e gestão de exceções.</p>
+            <ul>
+              <li>Canais de chegada (e-mail, WhatsApp, portal)?</li>
+              <li>Como tratam erro do fornecedor (ex.: <code>JAT-02</code>)?</li>
+              <li>SLA esperado entre chegar o PDF e ir ao ar.</li>
+              <li>Curva ABC de fornecedores.</li>
+            </ul>
+          </div>
+          <div class="card accent">
+            <h3>3. Vendas / Orçamentistas</h3>
+            <p><strong>Foco:</strong> Consumo do catálogo na ponta.</p>
+            <ul>
+              <li>Orçamento usa preço com ou sem IPI?</li>
+              <li>Como cotam <code>sob consulta</code> e COM (+8%)?</li>
+              <li>Qual o impacto de vender item fora de linha?</li>
+            </ul>
+          </div>
+          <div class="card accent">
+            <h3>4. TI / Dono do ERP</h3>
+            <p><strong>Foco:</strong> Contrato de dados e integração.</p>
+            <ul>
+              <li>Layout exato de importação (CSV/API)?</li>
+              <li>Chave única: código fornecedor × SKU interno.</li>
+              <li>ERP suporta <strong>vigência futura</strong> (<code>04/01/2027</code>) e fim de promoção?</li>
+            </ul>
+          </div>
+          <div class="card accent">
+            <h3>5. Financeiro / Fiscal</h3>
+            <p><strong>Foco:</strong> Regras tributárias e margem.</p>
+            <ul>
+              <li>Tratamento do IPI (5%), frete fora do RJ e 3% à vista.</li>
+              <li>Tolerância de variação de preço vs. tabela anterior (ex.: ±15%).</li>
+              <li>Trilha de auditoria exigida.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout">
+          <strong>Entregável do Discovery (Semana 1):</strong> Mapa AS-IS cronometrado + inventário real de formatos de PDF (amostra de 20–30 fornecedores) + contrato de dados fechado com o ERP + priorização 80/20 pela Curva ABC.
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>01 · Discovery — Stakeholders</span>
+        <span>Slide 2 de 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: DISCOVERY - O QUE MEDIR -->
+    <section class="slide" id="slide-3">
+      <div>
+        <div class="eyebrow">01 · Discovery &amp; Métricas</div>
+        <h2>O que medir (Baseline → Meta) e Priorização 80/20</h2>
+        <p class="subtitle">Sem linha de base quantitativa não existe ROI — nem critério objetivo para saber se a automação reduziu risco ou apenas moveu o trabalho de lugar.</p>
+      </div>
+      <div class="slide-body">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 22%;">Métrica (KPI)</th>
+              <th style="width: 28%;">O que mede na prática</th>
+              <th style="width: 24%;">Como coletar no Discovery</th>
+              <th style="width: 26%;">Meta Alvo (Pós-Automação)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Tempo de processamento / tabela</strong></td>
+              <td>Minutos gastos pelo operador entre abrir o PDF e concluir carga no sistema.</td>
+              <td>Cronometragem em <em>shadowing</em> (amostra de 10 tabelas variadas).</td>
+              <td><span class="pill ok">Redução ≥ 75%</span> (revisão focada só em exceções)</td>
+            </tr>
+            <tr>
+              <td><strong>Lead time de atualização</strong></td>
+              <td>Dias corridos entre o recebimento do PDF e o preço vigente no ERP/vendas.</td>
+              <td>Data do e-mail de recebimento × log de atualização no ERP.</td>
+              <td><span class="pill ok">D+0 / D+1</span> (zero venda com tabela vencida)</td>
+            </tr>
+            <tr>
+              <td><strong>Taxa de erro de preço / digitação</strong></td>
+              <td>% de SKUs com divergência de valor, variação perdida ou errata ignorada.</td>
+              <td>Auditoria amostral dos últimos 3 meses + pedidos estornados.</td>
+              <td><span class="pill ok">&lt; 0,2%</span> (zero erro crítico não sinalizado)</td>
+            </tr>
+            <tr>
+              <td><strong>Straight-Through Rate (STP)</strong></td>
+              <td>% de linhas que passam 100% nas travas automáticas sem edição humana.</td>
+              <td>Medido desde o piloto (no PDF exemplo: <strong>90 / 102 = 88,2%</strong>).</td>
+              <td><span class="pill brand">≥ 80%</span> das linhas liberadas direto</td>
+            </tr>
+            <tr>
+              <td><strong>Complexidade da carteira</strong></td>
+              <td>Volumetria mensal (PDFs/mês, págs/PDF, % escaneados, % em moeda estrangeira).</td>
+              <td>Varredura automática via script nos PDFs dos últimos 6 meses.</td>
+              <td>Definir ondas de onboarding (Curva ABC)</td>
+            </tr>
+            <tr>
+              <td><strong>Custo operacional por tabela</strong></td>
+              <td>Custo de hora humana + custo de API/infra por tabela processada.</td>
+              <td>Custo/hora da equipe + telemetria de tokens da API.</td>
+              <td><span class="pill ok">&lt; R$ 0,20 em API/PDF</span> + fração da hora</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="callout">
+          <strong>Estratégia 80/20 de Rollout:</strong> Não automatizar 100% dos fornecedores no dia 1. Começar pelos <strong>20% de fornecedores com maior frequência de atualização e volume de vendas</strong> (Curva A), calibrando regras de validação antes de escalar para cauda longa.
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>01 · Discovery — Baseline e Métricas</span>
+        <span>Slide 3 de 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: RAIO-X FORENSE DAS 11 ARMADILHAS -->
+    <section class="slide" id="slide-4">
+      <div>
+        <div class="eyebrow">02 · Diagnóstico Forense do PDF Real</div>
+        <h2>11 armadilhas reais encontradas na Tabela nº 27</h2>
+        <p class="subtitle">Um script genérico de "OCR + LLM → planilha" quebraria silenciosamente em mais da metade deste documento.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card err">
+            <span class="pill err">CRÍTICO · Pág. 2</span>
+            <h3 style="margin-top:6px;">1. Anomalia não corrigida (JAT-02)</h3>
+            <p><strong>Grade 2 = R$ 1.389,00</strong> entre Grade 1 (12.950) e Grade 3 (15.210) — queda de <strong>-89,3%</strong>. A IA não deve "adivinhar" 13.890; o auditor trava e manda confirmar com o fornecedor.</p>
+          </div>
+          <div class="card warn">
+            <span class="pill warn">ERRATA CROSS-PAGE · Pág. 4 → 2</span>
+            <h3 style="margin-top:6px;">2. Correção sobrescreve pág. 2</h3>
+            <p><code>CAM-01</code> Couro vem impresso como <code>7.490,00</code> na pág. 2, mas a caixa amarela na pág. 4 corrige para <strong>7.940,00</strong>. Exige contexto global + trilha de auditoria.</p>
+          </div>
+          <div class="card warn">
+            <span class="pill warn">SCAN 0 TEXTO · Pág. 5</span>
+            <h3 style="margin-top:6px;">3. Página 100% escaneada</h3>
+            <p><code>text_chars = 0</code> (imagem 1241×1754 px) com <strong>2 layouts diferentes</strong> (<code>JUC-01</code> matriz + <code>CAL-01</code> vertical). Parsers tradicionais perdem 100% dos Lançamentos 2027.</p>
+          </div>
+          <div class="card warn">
+            <span class="pill warn">VISUAL + TEMPO · Pág. 4</span>
+            <h3 style="margin-top:6px;">4. Preço tachado + Promoção</h3>
+            <p><code>ALE-65</code> Freijó*: <s>R$ 1.650,00</s> <strong>R$ 1.390,00</strong> até <code>31/01/2027</code>. Texto puro perde o riscado; em <code>01/02/2027</code> o preço reverte sem chegar novo PDF.</p>
+          </div>
+          <div class="card accent">
+            <span class="pill brand">ESTRUTURA · Pág. 2 → 3</span>
+            <h3 style="margin-top:6px;">5. Quebra de produto + Orientação</h3>
+            <p><code>IPE-03/04</code> na pág. 3 têm coluna Produto vazia (herdam <em>Sofá Ipê</em> da pág. 2). Além disso, o PDF mistura <strong>Retrato</strong> (p.1,4,5) e <strong>Paisagem</strong> (p.2,3).</p>
+          </div>
+          <div class="card accent">
+            <span class="pill brand">DOMÍNIO · Págs. 1 a 5</span>
+            <h3 style="margin-top:6px;">6–11. Semântica &amp; Regras</h3>
+            <ul>
+              <li><code>QUA-45</code> Travertino: <code>R$ 2.350</code> (sem centavos) + sai de linha em <code>31/03/2027</code>.</li>
+              <li><code>—</code> (indisponível) ≠ <code>sob consulta</code> (cotável).</li>
+              <li>Código não é PK (<code>SAL-01</code> = 6 SKUs).</li>
+              <li>Vigência futura (<code>04/01/2027</code>), IPI 5%, COM +8%.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>02 · Auditoria Forense — Oficina Modelo Móveis v27</span>
+        <span>Slide 4 de 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: ARQUITETURA DA SOLUÇÃO -->
+    <section class="slide" id="slide-5">
+      <div>
+        <div class="eyebrow">03 · Desenho da Solução</div>
+        <h2>Arquitetura Híbrida em 6 Camadas (Staging → Validação → Aprovação)</h2>
+        <p class="subtitle">Nenhum preço vai direto da IA para o catálogo publicado. Toda entrada passa por validação determinística e fila de revisão por exceção.</p>
+      </div>
+      <div class="slide-body">
+        <div class="pipeline">
+          <div class="step-box">
+            <div class="step-num">1 · Ingestão</div>
+            <h4>Captura &amp; Hash</h4>
+            <p>E-mail/upload gera <strong>SHA-256</strong> (idempotência), arquiva o PDF original e cria lote em <em>Staging</em>.</p>
+          </div>
+          <div class="step-box det">
+            <div class="step-num">2 · Diagnóstico</div>
+            <h4>PyMuPDF Forense</h4>
+            <p>Detecta orientação, mede caracteres nativos, marca <strong>págs. escaneadas</strong> e renderiza PNG 180–240 DPI.</p>
+          </div>
+          <div class="step-box ia">
+            <div class="step-num">3 · IA Multimodal</div>
+            <h4>Visão + Texto</h4>
+            <p>Gemini lê layout variado, preço riscado, scan e erratas em <strong>JSON Schema (Pydantic)</strong>, <code>temp=0</code>.</p>
+          </div>
+          <div class="step-box det">
+            <div class="step-num">4 · Motor Regras</div>
+            <h4>Auditoria Python</h4>
+            <p><code>Decimal</code>, monotonicidade, erratas, cross-check no texto nativo, vigências, COM/IPI e <em>diff</em> v26×v27.</p>
+          </div>
+          <div class="step-box hitl">
+            <div class="step-num">5 · Humano</div>
+            <h4>Fila por Exceção</h4>
+            <p>Semáforo: Verde liberado; <strong>Amarelo</strong> conferência rápida; <strong>Vermelho</strong> bloqueia publicação até decisão.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">6 · Publicação</div>
+            <h4>DB + ERP</h4>
+            <p>Persiste versão imutável (Postgres), exporta Excel/CSV/API e agenda alertas de vigência e promoções.</p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 6px;">
+          <div class="card white">
+            <h3>Por que NÃO usar Google Sheets como banco + Power BI?</h3>
+            <ul>
+              <li><strong>Sheets não é banco transacional:</strong> corrompe formato BR, não garante tipagem/concorrência nem histórico versionado (v26 vs v27).</li>
+              <li><strong>Power BI não resolve conferência operacional:</strong> o gargalo é aprovar exceções lado a lado com o PDF antes de publicar no ERP.</li>
+            </ul>
+          </div>
+          <div class="card white">
+            <h3>Decisões de Engenharia para Zero Alucinação</h3>
+            <ul>
+              <li><strong>Ancoragem dupla:</strong> imagem + texto nativo juntos nas págs. 1–4 + <em>cross-check</em> reverso (todo dígito precisa existir no PDF).</li>
+              <li><strong>Zero matemática no LLM:</strong> IPI (+5%), COM (+8%) e variações percentuais rodam em Python <code>Decimal</code> exato.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>03 · Arquitetura Técnica</span>
+        <span>Slide 5 de 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: FRONTEIRA IA vs CÓDIGO vs HUMANO -->
+    <section class="slide" id="slide-6">
+      <div>
+        <div class="eyebrow">03 · Governança Human-in-the-Loop</div>
+        <h2>Onde entra a IA, onde entra Código e onde entra o Humano</h2>
+        <p class="subtitle">A fronteira de responsabilidade é explícita: a IA nunca tem permissão para inventar correção financeira nem publicar diretamente em produção.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card" style="border-top: 4px solid #2563EB; background: #F7FAFF;">
+            <span class="pill" style="background:#DBEAFE; color:#1E40AF;">IA MULTIMODAL (PROBABILÍSTICA)</span>
+            <h3 style="margin-top:8px;">Lê o que muda de formato</h3>
+            <ul>
+              <li>Interpreta tabelas matriciais, cards em 2 colunas, dot leaders e scans inclinados.</li>
+              <li>Enxerga elementos visuais (preço riscado <s>1.650</s> → 1.390).</li>
+              <li>Faz herança semântica entre linhas e páginas (<code>IPE-03/04</code> → Sofá Ipê).</li>
+              <li>Extrai condições gerais e erratas em linguagem natural para JSON estrito.</li>
+            </ul>
+            <p style="margin-top:10px;"><strong>Proibido:</strong> corrigir preço suspeito, calcular imposto/COM ou gravar direto no ERP.</p>
+          </div>
+
+          <div class="card" style="border-top: 4px solid var(--brand); background: #F4F9F6;">
+            <span class="pill ok">CÓDIGO DETERMINÍSTICO (PYTHON)</span>
+            <h3 style="margin-top:8px;">Valida, calcula e trava risco</h3>
+            <ul>
+              <li>Parsing monetário BR em <code>Decimal</code> (trata <code>R$ 2.350</code>, <code>—</code>, <code>sob consulta</code>).</li>
+              <li><strong>R1 Monotonicidade:</strong> trava <code>JAT-02 G2</code> (-89,3%).</li>
+              <li><strong>R2–R4 Erratas &amp; Datas:</strong> aplica <code>CAM-01</code> com log; agenda <code>ALE-65</code> e <code>QUA-45</code>.</li>
+              <li><strong>R5–R7 Scan &amp; Cross-check:</strong> confere dígitos no texto nativo e sinaliza pág. 5.</li>
+              <li>Calcula IPI (+5%), COM (+8%) e <em>diff</em> vs tabela anterior.</li>
+            </ul>
+          </div>
+
+          <div class="card" style="border-top: 4px solid var(--warn-fg); background: #FFFDF5;">
+            <span class="pill warn">CONFERÊNCIA HUMANA (EXCEÇÃO)</span>
+            <h3 style="margin-top:8px;">Decide negócio e aprova carga</h3>
+            <ul>
+              <li><strong>Obrigatório (Vermelho):</strong> acionar fornecedor sobre <code>JAT-02 G2</code> e definir preço oficial.</li>
+              <li><strong>Conferência rápida (Amarelo):</strong> validar os 6 itens da pág. 5 escaneada, confirmar errata <code>CAM-01</code>, promo <code>ALE-65</code>, EOL <code>QUA-45</code> e 2 <code>sob consulta</code>.</li>
+              <li><strong>Aprovação final:</strong> clique de liberação que grava autor, timestamp e agenda vigência <code>04/01/2027</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>03 · Matriz IA × Código × Humano</span>
+        <span>Slide 6 de 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: RESULTADOS DO PROTÓTIPO NO PDF REAL -->
+    <section class="slide" id="slide-7">
+      <div>
+        <div class="eyebrow">04 · Protótipo Funcional Executado no PDF Real</div>
+        <h2>Resultado ao vivo na Tabela nº 27 (Oficina Modelo Móveis)</h2>
+        <p class="subtitle">Pipeline Python modular + Gemini Multimodal + Motor Determinístico + Exportador Excel (4 abas) + Suíte <code>pytest</code>.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-4" style="margin-bottom: 16px;">
+          <div class="kpi-card">
+            <div class="num">104 / 104</div>
+            <div class="label">Células Capturadas (100%)</div>
+            <div class="desc">102 vendáveis + 2 indisponíveis ('—') auditados</div>
+          </div>
+          <div class="kpi-card">
+            <div class="num" id="kpiVerde">90</div>
+            <div class="label">Verde · Liberados Auto (88,2%)</div>
+            <div class="desc">Cross-check 100% válido no texto nativo</div>
+          </div>
+          <div class="kpi-card warn">
+            <div class="num" id="kpiAmarelo">11</div>
+            <div class="label">Amarelo · Revisão Rápida</div>
+            <div class="desc">6 scan p.5 · 2 sob consulta · errata · promo · EOL</div>
+          </div>
+          <div class="kpi-card err">
+            <div class="num" id="kpiVermelho">1</div>
+            <div class="label">Vermelho · Bloqueado</div>
+            <div class="desc">JAT-02 Grade 2 (R$ 1.389 vs R$ 12.950)</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card white">
+            <h3>4 Abas da Planilha Excel Gerada</h3>
+            <ul>
+              <li><strong>1. Catalogo_Normalizado:</strong> 102 itens com <em>Produto, Variação, Preço Vigente</em> + Código, Medidas, Status, Preço Regular, fórmula de IPI 5% e semáforo.</li>
+              <li><strong>2. Fila_Revisao_Humana:</strong> Apenas as exceções ordenadas por criticidade, com diagnóstico, ação sugerida e coluna de aprovação do operador.</li>
+              <li><strong>3. Simulador_COM_e_IPI:</strong> Fórmulas Excel vivas (<code>Grade 1 × 1,08</code> e <code>× 1,05</code>) para os itens com Grade 1.</li>
+              <li><strong>4. Condicoes_e_Auditoria:</strong> Condições gerais, grades de tecido, 2 exclusões justificadas (<code>—</code>), hash SHA-256 e telemetria.</li>
+            </ul>
+          </div>
+          <div class="card white">
+            <h3>Evidências de Qualidade e Eficiência</h3>
+            <ul>
+              <li><strong>Redução de esforço imediata:</strong> operador revisa apenas <strong>12 exceções</strong> (1 bloqueio + 11 amarelos) em vez de digitar e conferir 104 células manualmente.</li>
+              <li><strong>Custo e latência medidos ao vivo:</strong> <strong>~US$ 0,0095 (~R$ 0,05)</strong> em <strong>43s</strong> no <code>gemini-3.5-flash-lite</code> (com cache SHA-256 evitando reprocessamento pago).</li>
+              <li><strong>Testes automatizados (<code>pytest</code>):</strong> <strong>12/12 testes passando</strong> validando parser BR, orientação mista, pág. 5 escaneada, <code>JAT-02</code>, <code>CAM-01</code>, <code>ALE-65</code>, <code>QUA-45</code> e <code>IPE-03/04</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>04 · Resultados do Protótipo</span>
+        <span>Slide 7 de 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: ANÁLISE DE FALHAS 3 DIAS / 1 MÊS / 1 ANO -->
+    <section class="slide" id="slide-8">
+      <div>
+        <div class="eyebrow">05 · Maturidade Operacional</div>
+        <h2>Onde este sistema quebra em 3 dias, 1 mês e 1 ano — e como evitar</h2>
+        <p class="subtitle">Automação de IA raramente falha no dia da demo; ela falha quando encontra variedade real de fornecedores, fadiga humana e drift de modelo.</p>
+      </div>
+      <div class="slide-body">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 13%;">Horizonte</th>
+              <th style="width: 43%;">Principais Modos de Falha</th>
+              <th style="width: 44%;">Contramedida Arquitetural</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="pill brand">3 Dias</span><br><small>Piloto</small></td>
+              <td>
+                • Omissão silenciosa de linhas ou páginas escaneadas.<br>
+                • Erros de parsing BR (<code>R$ 2.350</code> sem centavos, travessão <code>—</code>).<br>
+                • Variação não determinística de nomes entre duas execuções.
+              </td>
+              <td>
+                • <code>temperature=0</code> + Pydantic Structured Output + cross-check no texto nativo.<br>
+                • Parser monetário em <code>Decimal</code> + suíte <code>pytest</code> de regressão.<br>
+                • Normalização canônica de chaves compostas.
+              </td>
+            </tr>
+            <tr>
+              <td><span class="pill warn">1 Mês</span><br><small>10–30 fornecedores</small></td>
+              <td>
+                • PDFs de 80+ páginas, moeda estrangeira (USD/EUR), preço por m²/metro linear, acréscimos em %.<br>
+                • <strong>Fadiga de alerta:</strong> se 50% virar amarelo, o operador ignora tudo.<br>
+                • <strong>De-Para de SKUs:</strong> fornecedor renomeia "3L" para "3 lugares".
+              </td>
+              <td>
+                • Processamento em janelas de páginas com <em>carry-over</em> de contexto.<br>
+                • Calibração de regras + <em>diff</em> contra tabela anterior (alertar variação &gt; ±15%).<br>
+                • Tabela persistente de <strong>De-Para de SKUs</strong> (<em>fuzzy match</em> + confirmação única).
+              </td>
+            </tr>
+            <tr>
+              <td><span class="pill err">1 Ano</span><br><small>Escala</small></td>
+              <td>
+                • <strong>Model drift / depreciação de modelo</strong> (ex.: sunset de versões de API) mudando precisão sem aviso.<br>
+                • Promoções (<code>ALE-65</code>) e EOL (<code>QUA-45</code>) expirados sem atualização.<br>
+                • Falta de rastreabilidade histórica ("qual preço valia em março?").
+              </td>
+              <td>
+                • <strong>Golden Dataset</strong> (15 PDFs reais + gabarito) rodando em CI antes de qualquer troca de modelo/prompt.<br>
+                • Jobs agendados para expiração de promoções/EOL.<br>
+                • Banco versionado imutável (SHA-256, vigência, aprovador e data).
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer">
+        <span>05 · Gestão de Riscos no Ciclo de Vida</span>
+        <span>Slide 8 de 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: PREMISSAS & PERGUNTAS AO CLIENTE -->
+    <section class="slide" id="slide-9">
+      <div>
+        <div class="eyebrow">06 · Alinhamento de Negócio</div>
+        <h2>Premissas assumidas e 5 perguntas críticas para o cliente</h2>
+        <p class="subtitle">O enunciado abriu espaço para tirar dúvidas sobre o processo e o PDF. Em um projeto real, estas 5 decisões seriam validadas antes do go-live:</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card accent">
+            <h3>1. Erro do fornecedor em <code>JAT-02</code> (Grade 2 = R$ 1.389,00)</h3>
+            <p><strong>Premissa no protótipo:</strong> valor preservado e <strong>bloqueado</strong> (nunca corrigido por suposição).<br>
+            <strong>Pergunta:</strong> na operação real, subimos o restante da tabela nº 27 em parcial e seguramos só esse SKU, ou travamos a tabela inteira até resposta do fornecedor?</p>
+          </div>
+          <div class="card accent">
+            <h3>2. Regra de COM (+8% sobre Grade 1)</h3>
+            <p><strong>Premissa no protótipo:</strong> calculada em aba separada (<code>Simulador_COM_e_IPI</code>) para não duplicar o catálogo base.<br>
+            <strong>Pergunta:</strong> o ERP cadastra COM como uma variação/SKU próprio ou calcula dinamicamente no orçamento? E aplica-se também à Cadeira Sálvia (<code>SAL-01</code>)?</p>
+          </div>
+          <div class="card accent">
+            <h3>3. Vigência futura (04/01/2027) e Promoções</h3>
+            <p><strong>Premissa no protótipo:</strong> colunas explícitas de vigência, preço regular e data de descontinuação (<code>QUA-45</code>).<br>
+            <strong>Pergunta:</strong> o ERP aceita agendar vigência futura e reversão automática em <code>01/02/2027</code>, ou precisamos gerar lembrete/tarefa automática?</p>
+          </div>
+          <div class="card accent">
+            <h3>4. Preço-base com ou sem IPI + Itens <code>sob consulta</code></h3>
+            <p><strong>Premissa no protótipo:</strong> preço-base sem IPI (conforme PDF) + coluna auxiliar com IPI 5%; <code>sob consulta</code> mantido ativo com preço vazio.<br>
+            <strong>Pergunta:</strong> o sistema de vendas importa preço líquido ou já acrescido de IPI/markup?</p>
+          </div>
+        </div>
+        <div class="callout">
+          <strong>5. Integração de destino:</strong> Hoje o protótipo gera Excel executivo + CSV padronizado (<code>;</code> UTF-8). Na Fase 2, o conector se acopla diretamente à API/importador do ERP e ao fluxo de e-mail de compras.
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>06 · Premissas &amp; Perguntas de Alinhamento</span>
+        <span>Slide 9 de 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: FERRAMENTAS & ROADMAP -->
+    <section class="slide" id="slide-10">
+      <div>
+        <div class="eyebrow">07 · Stack &amp; Roadmap de Implantação</div>
+        <h2>Ferramentas escolhidas e plano pragmático de evolução</h2>
+        <p class="subtitle">Escolhas orientadas a confiabilidade, baixo custo marginal, manutenibilidade por time enxuto e zero lock-in de plataforma.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2" style="margin-bottom: 14px;">
+          <div class="card white">
+            <h3>Stack do Protótipo (Pronta para Produção)</h3>
+            <ul>
+              <li><strong>Python 3 + Pydantic v2:</strong> contratos de dados estritos, validação e tipagem forte.</li>
+              <li><strong>PyMuPDF (<code>pymupdf</code>):</strong> diagnóstico binário de PDF, hash SHA-256, orientação e renderização PNG.</li>
+              <li><strong>Google Gemini Multimodal (<code>google-genai</code>):</strong> leitura visual + textual com <em>Structured Outputs</em> (trocável por Claude/OpenAI na mesma interface).</li>
+              <li><strong><code>Decimal</code> + <code>openpyxl</code> + <code>pytest</code>:</strong> precisão financeira sem ponto flutuante, Excel corporativo e testes automatizados.</li>
+            </ul>
+          </div>
+          <div class="card white">
+            <h3>Evolução para Produção (Roadmap 30–60–90 dias)</h3>
+            <ul>
+              <li><strong>Dias 1–30 (Piloto Curva A):</strong> 5 principais fornecedores, fila de revisão web simples (Next.js/Streamlit) com preview da página do PDF ao lado e banco PostgreSQL.</li>
+              <li><strong>Dias 31–60 (Automação de Entrada + Diff):</strong> captura automática de e-mail, De-Para persistente de SKUs e comparação automática contra tabela anterior (v26 × v27).</li>
+              <li><strong>Dias 61–90 (Escala &amp; Governança):</strong> integração direta ERP, jobs de expiração de promoções/EOL, Golden Dataset em CI e painel de SLA/acurácia.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout" style="text-align: center; font-size: 13px;">
+          <strong>Resumo Executivo:</strong> Automação confiável não é substituir o humano pela IA — é deixar a <strong>IA absorver a variabilidade de layout</strong>, o <strong>código proteger a integridade financeira</strong> e o <strong>humano focar 100% nas exceções que importam</strong>.
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>07 · Stack &amp; Próximos Passos</span>
+        <span>Slide 10 de 10</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let current = 0;
+
+    function updateCounter() {
+      document.getElementById('slideCounter').textContent = `Slide ${current + 1} / ${slides.length}`;
+    }
+
+    function goTo(index) {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      slides[current].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      updateCounter();
+    }
+
+    function goDelta(delta) { goTo(current + delta); }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); goDelta(1); }
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goDelta(-1); }
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const idx = slides.indexOf(entry.target);
+          if (idx !== -1) { current = idx; updateCounter(); }
+        }
+      });
+    }, { threshold: 0.55 });
+
+    slides.forEach((s) => observer.observe(s));
+  </script>
+</body>
+</html>

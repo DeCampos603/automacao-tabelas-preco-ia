@@ -1,0 +1,103 @@
+﻿codigo;produto;variacao;preco_vigente;preco_regular;preco_com_ipi_5pct;status;categoria;medidas_cm;vigencia_preco_ate;descontinuado_em;pagina_origem;semaforo_auditoria;regras_alerta;observacoes
+JAT-01;Sofá Jatobá;2 lugares | Grade 1;9870.00;9870.00;10363.50;ATIVO;Estofados;180 × 95 × 80;;;2;VERDE_OK;;"Molas ensacadas; pés em madeira"
+JAT-01;Sofá Jatobá;2 lugares | Grade 2;10540.00;10540.00;11067.00;ATIVO;Estofados;180 × 95 × 80;;;2;VERDE_OK;;"Molas ensacadas; pés em madeira"
+JAT-01;Sofá Jatobá;2 lugares | Grade 3;11620.00;11620.00;12201.00;ATIVO;Estofados;180 × 95 × 80;;;2;VERDE_OK;;"Molas ensacadas; pés em madeira"
+JAT-01;Sofá Jatobá;2 lugares | Grade 4;12380.00;12380.00;12999.00;ATIVO;Estofados;180 × 95 × 80;;;2;VERDE_OK;;"Molas ensacadas; pés em madeira"
+JAT-01;Sofá Jatobá;2 lugares | Couro;15900.00;15900.00;16695.00;ATIVO;Estofados;180 × 95 × 80;;;2;VERDE_OK;;"Molas ensacadas; pés em madeira"
+JAT-02;Sofá Jatobá;3 lugares | Grade 1;12950.00;12950.00;13597.50;ATIVO;Estofados;220 × 95 × 80;;;2;VERDE_OK;;"Molas ensacadas; pés em madeira"
+JAT-02;Sofá Jatobá;3 lugares | Grade 2;1389.00;1389.00;1458.45;ATIVO;Estofados;220 × 95 × 80;;;2;VERMELHO_BLOQUEADO;R1_MONOTONICIDADE;"Molas ensacadas; pés em madeira"
+JAT-02;Sofá Jatobá;3 lugares | Grade 3;15210.00;15210.00;15970.50;ATIVO;Estofados;220 × 95 × 80;;;2;VERDE_OK;;"Molas ensacadas; pés em madeira"
+JAT-02;Sofá Jatobá;3 lugares | Grade 4;16240.00;16240.00;17052.00;ATIVO;Estofados;220 × 95 × 80;;;2;VERDE_OK;;"Molas ensacadas; pés em madeira"
+JAT-02;Sofá Jatobá;3 lugares | Couro;20850.00;20850.00;21892.50;ATIVO;Estofados;220 × 95 × 80;;;2;VERDE_OK;;"Molas ensacadas; pés em madeira"
+JAT-03;Sofá Jatobá;3 lugares com chaise | Grade 1;17480.00;17480.00;18354.00;ATIVO;Estofados;280 × 160 × 80;;;2;VERDE_OK;;"Molas ensacadas; pés em madeira"
+JAT-03;Sofá Jatobá;3 lugares com chaise | Grade 2;18750.00;18750.00;19687.50;ATIVO;Estofados;280 × 160 × 80;;;2;VERDE_OK;;"Molas ensacadas; pés em madeira"
+JAT-03;Sofá Jatobá;3 lugares com chaise | Grade 3;20530.00;20530.00;21556.50;ATIVO;Estofados;280 × 160 × 80;;;2;VERDE_OK;;"Molas ensacadas; pés em madeira"
+JAT-03;Sofá Jatobá;3 lugares com chaise | Grade 4;21920.00;21920.00;23016.00;ATIVO;Estofados;280 × 160 × 80;;;2;VERDE_OK;;"Molas ensacadas; pés em madeira"
+JAT-03;Sofá Jatobá;3 lugares com chaise | Couro;28140.00;28140.00;29547.00;ATIVO;Estofados;280 × 160 × 80;;;2;VERDE_OK;;"Molas ensacadas; pés em madeira"
+CAM-01;Poltrona Cambará;Grade 1;4290.00;4290.00;4504.50;ATIVO;Estofados;78 × 82 × 95;;;2;VERDE_OK;;"Encosto alto; base giratória"
+CAM-01;Poltrona Cambará;Grade 2;4580.00;4580.00;4809.00;ATIVO;Estofados;78 × 82 × 95;;;2;VERDE_OK;;"Encosto alto; base giratória"
+CAM-01;Poltrona Cambará;Grade 3;5040.00;5040.00;5292.00;ATIVO;Estofados;78 × 82 × 95;;;2;VERDE_OK;;"Encosto alto; base giratória"
+CAM-01;Poltrona Cambará;Couro;7940.00;7940.00;8337.00;ATIVO;Estofados;78 × 82 × 95;;;2;AMARELO_REVISAR;R2_ERRATA_APLICADA;"Encosto alto; base giratória | Errata pág. 4: substituído R$ 7.490,00 por R$ 7.940,00."
+ING-01;Poltrona Ingá;Com braços | Grade 1;3690.00;3690.00;3874.50;ATIVO;Estofados;75 × 80 × 78;;;2;VERDE_OK;;Estrutura em madeira aparente
+ING-01;Poltrona Ingá;Com braços | Grade 2;3940.00;3940.00;4137.00;ATIVO;Estofados;75 × 80 × 78;;;2;VERDE_OK;;Estrutura em madeira aparente
+ING-01;Poltrona Ingá;Com braços | Grade 3;4340.00;4340.00;4557.00;ATIVO;Estofados;75 × 80 × 78;;;2;VERDE_OK;;Estrutura em madeira aparente
+ING-01;Poltrona Ingá;Com braços | Grade 4;4630.00;4630.00;4861.50;ATIVO;Estofados;75 × 80 × 78;;;2;VERDE_OK;;Estrutura em madeira aparente
+ING-01;Poltrona Ingá;Com braços | Couro;5950.00;5950.00;6247.50;ATIVO;Estofados;75 × 80 × 78;;;2;VERDE_OK;;Estrutura em madeira aparente
+ING-02;Poltrona Ingá;Sem braços | Grade 1;3150.00;3150.00;3307.50;ATIVO;Estofados;62 × 80 × 78;;;2;VERDE_OK;;Estrutura em madeira aparente
+ING-02;Poltrona Ingá;Sem braços | Grade 2;3360.00;3360.00;3528.00;ATIVO;Estofados;62 × 80 × 78;;;2;VERDE_OK;;Estrutura em madeira aparente
+ING-02;Poltrona Ingá;Sem braços | Grade 3;3700.00;3700.00;3885.00;ATIVO;Estofados;62 × 80 × 78;;;2;VERDE_OK;;Estrutura em madeira aparente
+ING-02;Poltrona Ingá;Sem braços | Grade 4;3950.00;3950.00;4147.50;ATIVO;Estofados;62 × 80 × 78;;;2;VERDE_OK;;Estrutura em madeira aparente
+ING-02;Poltrona Ingá;Sem braços | Couro;5080.00;5080.00;5334.00;ATIVO;Estofados;62 × 80 × 78;;;2;VERDE_OK;;Estrutura em madeira aparente
+ARO-01;Chaise Aroeira;Grade 1;6120.00;6120.00;6426.00;ATIVO;Estofados;165 × 70 × 85;;;2;VERDE_OK;;
+ARO-01;Chaise Aroeira;Grade 2;6540.00;6540.00;6867.00;ATIVO;Estofados;165 × 70 × 85;;;2;VERDE_OK;;
+ARO-01;Chaise Aroeira;Grade 3;7200.00;7200.00;7560.00;ATIVO;Estofados;165 × 70 × 85;;;2;VERDE_OK;;
+ARO-01;Chaise Aroeira;Grade 4;7690.00;7690.00;8074.50;ATIVO;Estofados;165 × 70 × 85;;;2;VERDE_OK;;
+ARO-01;Chaise Aroeira;Couro;9880.00;9880.00;10374.00;ATIVO;Estofados;165 × 70 × 85;;;2;VERDE_OK;;
+IPE-01;Sofá Ipê;Módulo de canto | Grade 1;5980.00;5980.00;6279.00;ATIVO;Estofados;100 × 100 × 75;;;2;VERDE_OK;;"Modular; módulos vendidos à parte"
+IPE-01;Sofá Ipê;Módulo de canto | Grade 2;6390.00;6390.00;6709.50;ATIVO;Estofados;100 × 100 × 75;;;2;VERDE_OK;;"Modular; módulos vendidos à parte"
+IPE-01;Sofá Ipê;Módulo de canto | Grade 3;7040.00;7040.00;7392.00;ATIVO;Estofados;100 × 100 × 75;;;2;VERDE_OK;;"Modular; módulos vendidos à parte"
+IPE-01;Sofá Ipê;Módulo de canto | Grade 4;7510.00;7510.00;7885.50;ATIVO;Estofados;100 × 100 × 75;;;2;VERDE_OK;;"Modular; módulos vendidos à parte"
+IPE-01;Sofá Ipê;Módulo de canto | Couro;;;;SOB_CONSULTA;Estofados;100 × 100 × 75;;;2;AMARELO_REVISAR;R6_SOB_CONSULTA;"Modular; módulos vendidos à parte"
+IPE-02;Sofá Ipê;Módulo central | Grade 1;4870.00;4870.00;5113.50;ATIVO;Estofados;90 × 100 × 75;;;2;VERDE_OK;;"Modular; módulos vendidos à parte"
+IPE-02;Sofá Ipê;Módulo central | Grade 2;5200.00;5200.00;5460.00;ATIVO;Estofados;90 × 100 × 75;;;2;VERDE_OK;;"Modular; módulos vendidos à parte"
+IPE-02;Sofá Ipê;Módulo central | Grade 3;5730.00;5730.00;6016.50;ATIVO;Estofados;90 × 100 × 75;;;2;VERDE_OK;;"Modular; módulos vendidos à parte"
+IPE-02;Sofá Ipê;Módulo central | Grade 4;6110.00;6110.00;6415.50;ATIVO;Estofados;90 × 100 × 75;;;2;VERDE_OK;;"Modular; módulos vendidos à parte"
+IPE-02;Sofá Ipê;Módulo central | Couro;7860.00;7860.00;8253.00;ATIVO;Estofados;90 × 100 × 75;;;2;VERDE_OK;;"Modular; módulos vendidos à parte"
+IPE-03;Sofá Ipê;Módulo chaise | Grade 1;6640.00;6640.00;6972.00;ATIVO;Estofados;90 × 160 × 75;;;3;VERDE_OK;;
+IPE-03;Sofá Ipê;Módulo chaise | Grade 2;7090.00;7090.00;7444.50;ATIVO;Estofados;90 × 160 × 75;;;3;VERDE_OK;;
+IPE-03;Sofá Ipê;Módulo chaise | Grade 3;7810.00;7810.00;8200.50;ATIVO;Estofados;90 × 160 × 75;;;3;VERDE_OK;;
+IPE-03;Sofá Ipê;Módulo chaise | Grade 4;8340.00;8340.00;8757.00;ATIVO;Estofados;90 × 160 × 75;;;3;VERDE_OK;;
+IPE-03;Sofá Ipê;Módulo chaise | Couro;10720.00;10720.00;11256.00;ATIVO;Estofados;90 × 160 × 75;;;3;VERDE_OK;;
+IPE-04;Sofá Ipê;Pufe do módulo | Grade 1;2380.00;2380.00;2499.00;ATIVO;Estofados;90 × 90 × 42;;;3;VERDE_OK;;
+IPE-04;Sofá Ipê;Pufe do módulo | Grade 2;2540.00;2540.00;2667.00;ATIVO;Estofados;90 × 90 × 42;;;3;VERDE_OK;;
+IPE-04;Sofá Ipê;Pufe do módulo | Grade 3;2800.00;2800.00;2940.00;ATIVO;Estofados;90 × 90 × 42;;;3;VERDE_OK;;
+IPE-04;Sofá Ipê;Pufe do módulo | Grade 4;2990.00;2990.00;3139.50;ATIVO;Estofados;90 × 90 × 42;;;3;VERDE_OK;;
+IPE-04;Sofá Ipê;Pufe do módulo | Couro;3840.00;3840.00;4032.00;ATIVO;Estofados;90 × 90 × 42;;;3;VERDE_OK;;
+PER-01;Sofá Peroba;2 lugares | Grade 1;8640.00;8640.00;9072.00;ATIVO;Estofados;170 × 90 × 82;;;3;VERDE_OK;;"Braços largos; almofadas soltas"
+PER-01;Sofá Peroba;2 lugares | Grade 2;9230.00;9230.00;9691.50;ATIVO;Estofados;170 × 90 × 82;;;3;VERDE_OK;;"Braços largos; almofadas soltas"
+PER-01;Sofá Peroba;2 lugares | Grade 3;10170.00;10170.00;10678.50;ATIVO;Estofados;170 × 90 × 82;;;3;VERDE_OK;;"Braços largos; almofadas soltas"
+PER-01;Sofá Peroba;2 lugares | Grade 4;10860.00;10860.00;11403.00;ATIVO;Estofados;170 × 90 × 82;;;3;VERDE_OK;;"Braços largos; almofadas soltas"
+PER-01;Sofá Peroba;2 lugares | Couro;13960.00;13960.00;14658.00;ATIVO;Estofados;170 × 90 × 82;;;3;VERDE_OK;;"Braços largos; almofadas soltas"
+PER-02;Sofá Peroba;3 lugares | Grade 1;10980.00;10980.00;11529.00;ATIVO;Estofados;210 × 90 × 82;;;3;VERDE_OK;;"Braços largos; almofadas soltas"
+PER-02;Sofá Peroba;3 lugares | Grade 2;11730.00;11730.00;12316.50;ATIVO;Estofados;210 × 90 × 82;;;3;VERDE_OK;;"Braços largos; almofadas soltas"
+PER-02;Sofá Peroba;3 lugares | Grade 3;12920.00;12920.00;13566.00;ATIVO;Estofados;210 × 90 × 82;;;3;VERDE_OK;;"Braços largos; almofadas soltas"
+PER-02;Sofá Peroba;3 lugares | Grade 4;13800.00;13800.00;14490.00;ATIVO;Estofados;210 × 90 × 82;;;3;VERDE_OK;;"Braços largos; almofadas soltas"
+PER-02;Sofá Peroba;3 lugares | Couro;17730.00;17730.00;18616.50;ATIVO;Estofados;210 × 90 × 82;;;3;VERDE_OK;;"Braços largos; almofadas soltas"
+SEI-01;Pufe Seixo;Redondo Ø 50 | Grade 1;1240.00;1240.00;1302.00;ATIVO;Estofados;50 × 50 × 42;;;3;VERDE_OK;;
+SEI-01;Pufe Seixo;Redondo Ø 50 | Grade 2;1320.00;1320.00;1386.00;ATIVO;Estofados;50 × 50 × 42;;;3;VERDE_OK;;
+SEI-01;Pufe Seixo;Redondo Ø 50 | Grade 3;1460.00;1460.00;1533.00;ATIVO;Estofados;50 × 50 × 42;;;3;VERDE_OK;;
+SEI-01;Pufe Seixo;Redondo Ø 50 | Grade 4;1560.00;1560.00;1638.00;ATIVO;Estofados;50 × 50 × 42;;;3;VERDE_OK;;
+SEI-01;Pufe Seixo;Redondo Ø 50 | Couro;2010.00;2010.00;2110.50;ATIVO;Estofados;50 × 50 × 42;;;3;VERDE_OK;;
+SEI-02;Pufe Seixo;Redondo Ø 70 | Grade 1;1690.00;1690.00;1774.50;ATIVO;Estofados;70 × 70 × 42;;;3;VERDE_OK;;
+SEI-02;Pufe Seixo;Redondo Ø 70 | Grade 2;1800.00;1800.00;1890.00;ATIVO;Estofados;70 × 70 × 42;;;3;VERDE_OK;;
+SEI-02;Pufe Seixo;Redondo Ø 70 | Grade 3;1990.00;1990.00;2089.50;ATIVO;Estofados;70 × 70 × 42;;;3;VERDE_OK;;
+SEI-02;Pufe Seixo;Redondo Ø 70 | Grade 4;2120.00;2120.00;2226.00;ATIVO;Estofados;70 × 70 × 42;;;3;VERDE_OK;;
+SEI-02;Pufe Seixo;Redondo Ø 70 | Couro;2730.00;2730.00;2866.50;ATIVO;Estofados;70 × 70 × 42;;;3;VERDE_OK;;
+BAS-180;Mesa de jantar Basalto;180 × 90 × 76 cm | Freijó;6850.00;6850.00;7192.50;ATIVO;Mesas, cadeiras e aparadores;180 × 90 × 76;;;4;VERDE_OK;;"Tampo em madeira maciça; base em aço com pintura epóxi preta."
+BAS-180;Mesa de jantar Basalto;180 × 90 × 76 cm | Nogueira;7320.00;7320.00;7686.00;ATIVO;Mesas, cadeiras e aparadores;180 × 90 × 76;;;4;VERDE_OK;;"Tampo em madeira maciça; base em aço com pintura epóxi preta."
+BAS-180;Mesa de jantar Basalto;180 × 90 × 76 cm | Laca off-white;6240.00;6240.00;6552.00;ATIVO;Mesas, cadeiras e aparadores;180 × 90 × 76;;;4;VERDE_OK;;"Tampo em madeira maciça; base em aço com pintura epóxi preta."
+BAS-220;Mesa de jantar Basalto;220 × 100 × 76 cm | Freijó;8190.00;8190.00;8599.50;ATIVO;Mesas, cadeiras e aparadores;220 × 100 × 76;;;4;VERDE_OK;;"Tampo em madeira maciça; base em aço com pintura epóxi preta."
+BAS-220;Mesa de jantar Basalto;220 × 100 × 76 cm | Nogueira;8760.00;8760.00;9198.00;ATIVO;Mesas, cadeiras e aparadores;220 × 100 × 76;;;4;VERDE_OK;;"Tampo em madeira maciça; base em aço com pintura epóxi preta."
+BAS-220;Mesa de jantar Basalto;220 × 100 × 76 cm | Laca off-white;7450.00;7450.00;7822.50;ATIVO;Mesas, cadeiras e aparadores;220 × 100 × 76;;;4;VERDE_OK;;"Tampo em madeira maciça; base em aço com pintura epóxi preta."
+SAL-01;Cadeira Sálvia;Freijó, tecido Grade 1;1890.00;1890.00;1984.50;ATIVO;Mesas, cadeiras e aparadores;48 × 55 × 82;;;4;VERDE_OK;;"Estrutura em madeira maciça; assento estofado."
+SAL-01;Cadeira Sálvia;Freijó, tecido Grade 2;2040.00;2040.00;2142.00;ATIVO;Mesas, cadeiras e aparadores;48 × 55 × 82;;;4;VERDE_OK;;"Estrutura em madeira maciça; assento estofado."
+SAL-01;Cadeira Sálvia;Freijó, couro;2380.00;2380.00;2499.00;ATIVO;Mesas, cadeiras e aparadores;48 × 55 × 82;;;4;VERDE_OK;;"Estrutura em madeira maciça; assento estofado."
+SAL-01;Cadeira Sálvia;Nogueira, tecido Grade 1;1990.00;1990.00;2089.50;ATIVO;Mesas, cadeiras e aparadores;48 × 55 × 82;;;4;VERDE_OK;;"Estrutura em madeira maciça; assento estofado."
+SAL-01;Cadeira Sálvia;Nogueira, tecido Grade 2;2140.00;2140.00;2247.00;ATIVO;Mesas, cadeiras e aparadores;48 × 55 × 82;;;4;VERDE_OK;;"Estrutura em madeira maciça; assento estofado."
+SAL-01;Cadeira Sálvia;Nogueira, couro;2480.00;2480.00;2604.00;ATIVO;Mesas, cadeiras e aparadores;48 × 55 × 82;;;4;VERDE_OK;;"Estrutura em madeira maciça; assento estofado."
+QUA-45;Mesa lateral Quartzo;Mármore branco;2480.00;2480.00;2604.00;ATIVO;Mesas, cadeiras e aparadores;Ø 45 × 55;;;4;VERDE_OK;;"Tampo em pedra natural; base em aço."
+QUA-45;Mesa lateral Quartzo;Mármore Marquina;2690.00;2690.00;2824.50;ATIVO;Mesas, cadeiras e aparadores;Ø 45 × 55;;;4;VERDE_OK;;"Tampo em pedra natural; base em aço."
+QUA-45;Mesa lateral Quartzo;Travertino;2350.00;2350.00;2467.50;ATIVO;Mesas, cadeiras e aparadores;Ø 45 × 55;;2027-03-31;4;AMARELO_REVISAR;R4_FIM_DE_LINHA;"Tampo em pedra natural; base em aço. | Sai de linha em 2027-03-31."
+ALE-65;Banqueta Alecrim;Assento a 65 cm (balcão) | Freijó;1390.00;1650.00;1459.50;ATIVO;Mesas, cadeiras e aparadores;;2027-01-31;;4;AMARELO_REVISAR;R3_PROMOCAO_TEMPORARIA;"Assento em madeira maciça; apoio para os pés em aço. | Promoção até 2027-01-31; preço regular R$ 1.650,00."
+ALE-65;Banqueta Alecrim;Assento a 65 cm (balcão) | Preto fosco;1480.00;1480.00;1554.00;ATIVO;Mesas, cadeiras e aparadores;;;;4;VERDE_OK;;"Assento em madeira maciça; apoio para os pés em aço."
+ALE-75;Banqueta Alecrim;Assento a 75 cm (bar) | Freijó;1720.00;1720.00;1806.00;ATIVO;Mesas, cadeiras e aparadores;;;;4;VERDE_OK;;"Assento em madeira maciça; apoio para os pés em aço."
+ALE-75;Banqueta Alecrim;Assento a 75 cm (bar) | Preto fosco;1560.00;1560.00;1638.00;ATIVO;Mesas, cadeiras e aparadores;;;;4;VERDE_OK;;"Assento em madeira maciça; apoio para os pés em aço."
+ARD-160;Aparador Ardósia;Freijó;5980.00;5980.00;6279.00;ATIVO;Mesas, cadeiras e aparadores;160 × 45 × 80;;;4;VERDE_OK;;"Duas portas de correr; puxador cavado."
+ARD-160;Aparador Ardósia;Nogueira;6420.00;6420.00;6741.00;ATIVO;Mesas, cadeiras e aparadores;160 × 45 × 80;;;4;VERDE_OK;;"Duas portas de correr; puxador cavado."
+ARD-160;Aparador Ardósia;Laca colorida;;;;SOB_CONSULTA;Mesas, cadeiras e aparadores;160 × 45 × 80;;;4;AMARELO_REVISAR;R6_SOB_CONSULTA;"Duas portas de correr; puxador cavado."
+JUC-01;Poltrona Juçara;Grade 1;5290.00;5290.00;5554.50;ATIVO;Lançamentos 2027;80 × 85 × 90;;;5;AMARELO_REVISAR;R5_ORIGEM_SCAN;
+JUC-01;Poltrona Juçara;Grade 2;5640.00;5640.00;5922.00;ATIVO;Lançamentos 2027;80 × 85 × 90;;;5;AMARELO_REVISAR;R5_ORIGEM_SCAN;
+JUC-01;Poltrona Juçara;Grade 3;6180.00;6180.00;6489.00;ATIVO;Lançamentos 2027;80 × 85 × 90;;;5;AMARELO_REVISAR;R5_ORIGEM_SCAN;
+JUC-01;Poltrona Juçara;Couro;7350.00;7350.00;7717.50;ATIVO;Lançamentos 2027;80 × 85 × 90;;;5;AMARELO_REVISAR;R5_ORIGEM_SCAN;
+CAL-01;Mesa de centro Calcário;Freijó;3780.00;3780.00;3969.00;ATIVO;Lançamentos 2027;100 × 60 × 35;;;5;AMARELO_REVISAR;R5_ORIGEM_SCAN;
+CAL-01;Mesa de centro Calcário;Travertino;4250.00;4250.00;4462.50;ATIVO;Lançamentos 2027;100 × 60 × 35;;;5;AMARELO_REVISAR;R5_ORIGEM_SCAN;
