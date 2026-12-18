@@ -24,4 +24,4 @@ jobs:
           pip install -r requirements.txt
 
       - name: Executar suíte de testes determinísticos e API
-        run: pytest -v
+        run: python -m pytest -v
